@@ -1,0 +1,91 @@
+{
+  "Comment": "Atlas IDP Pipeline - Classify → Process → Decision",
+  "StartAt": "ProcessDocuments",
+  "States": {
+    "ProcessDocuments": {
+      "Type": "Map",
+      "ItemsPath": "$.document_keys",
+      "MaxConcurrency": 3,
+      "Parameters": {
+        "document_key.$": "$$.Map.Item.Value",
+        "bucket.$": "$.bucket",
+        "sinistro_id.$": "$.sinistro_id"
+      },
+      "Iterator": {
+        "StartAt": "ClassifyDocument",
+        "States": {
+          "ClassifyDocument": {
+            "Type": "Task",
+            "Resource": "${ClassifyFunctionArn}",
+            "Next": "ProcessDocument",
+            "Retry": [
+              {
+                "ErrorEquals": ["States.TaskFailed"],
+                "IntervalSeconds": 5,
+                "MaxAttempts": 2,
+                "BackoffRate": 2
+              }
+            ],
+            "Catch": [
+              {
+                "ErrorEquals": ["States.ALL"],
+                "Next": "ProcessingFailed",
+                "ResultPath": "$.error"
+              }
+            ]
+          },
+          "ProcessDocument": {
+            "Type": "Task",
+            "Resource": "${ProcessFunctionArn}",
+            "Next": "CheckHumanReview",
+            "Retry": [
+              {
+                "ErrorEquals": ["States.TaskFailed"],
+                "IntervalSeconds": 5,
+                "MaxAttempts": 2,
+                "BackoffRate": 2
+              }
+            ],
+            "Catch": [
+              {
+                "ErrorEquals": ["States.ALL"],
+                "Next": "ProcessingFailed",
+                "ResultPath": "$.error"
+              }
+            ]
+          },
+          "CheckHumanReview": {
+            "Type": "Choice",
+            "Choices": [
+              {
+                "Variable": "$.business_validation.requires_human_review",
+                "BooleanEquals": true,
+                "Next": "PendingHumanReview"
+              }
+            ],
+            "Default": "DocumentProcessed"
+          },
+          "PendingHumanReview": {
+            "Type": "Pass",
+            "Result": "pending_human_review",
+            "ResultPath": "$.review_status",
+            "End": true
+          },
+          "DocumentProcessed": {
+            "Type": "Pass",
+            "Result": "completed",
+            "ResultPath": "$.final_status",
+            "End": true
+          },
+          "ProcessingFailed": {
+            "Type": "Pass",
+            "Result": "failed",
+            "ResultPath": "$.final_status",
+            "End": true
+          }
+        }
+      },
+      "End": true
+    }
+  }
+}

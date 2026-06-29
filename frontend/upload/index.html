@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas Seguradora | Envio de Documentos</title>
+  <meta name="description" content="Envie documentos para a Atlas Seguradora com segurança." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="upload-card" aria-labelledby=\"page-title\">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <p class="eyebrow">Atlas Seguradora</p>
+          <h1 id="page-title">Envio de documentos</h1>
+        </div>
+      </div>
+
+      <p class="intro">
+        Informe o CPF do cliente e carregue os documentos do sinistro (PDF, Imagens, NF). Cada arquivo pode ter até
+        <strong>20 MB</strong>.
+      </p>
+
+      <form id="uploadForm" class="upload-form">
+        <label for="clientCpf">CPF do cliente</label>
+        <input
+          id="clientCpf"
+          name=\"clientCpf\"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="000.000.000-00"
+          maxlength="14"
+          required
+        />
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Selecionar documentos">
+          <input id="documents" name="documents" type="file" multiple hidden />
+          <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5M5 20h14a2 2 0 0 0 2-2v-3.5a1 1 0 1 0-2 0V18H5v-3.5a1 1 0 1 0-2 0V18a2 2 0 0 0 2 2Z" />
+          </svg>
+          <p><strong>Clique para selecionar</strong> ou arraste os arquivos aqui.</p>
+          <span>Qualquer formato • até 20 MB por arquivo</span>
+        </div>
+
+        <ul id="fileList" class="file-list" aria-live="polite"></ul>
+
+        <button id="submitButton" type="submit">Enviar Documentos</button>
+      </form>
+
+      <p id="statusMessage" class="status" role="status"></p>
+
+      <div id="resultBox" class="result-box" hidden>
+        <p><strong>Upload concluído!</strong></p>
+        <p>ID do Sinistro / Resposta: <span id="submissionNumber"></span></p>
+      </div>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

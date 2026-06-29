@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas Seguros - Assistente Virtual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+  </head>
+  <body class="bg-slate-50 h-screen flex flex-col justify-between font-sans">
+    <header class="bg-blue-600 text-white shadow-md p-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-white text-blue-600 font-bold p-2 rounded-full w-10 h-10 flex items-center justify-center shadow-sm">
+          🤖
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight">Assistente Atlas</h1>
+          <p class="text-xs text-blue-200">Operações & Sinistros</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span id="session-badge" class="bg-blue-700 text-xs px-3 py-1 rounded-full text-blue-100 font-mono">
+          Sessão: Nova
+        </span>
+      </div>
+    </header>
+
+    <main id="chat-container" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar max-w-4xl w-full mx-auto">
+      <div class="flex items-start space-x-3 msg-assistant">
+        <div class="bg-blue-100 text-blue-600 p-2 rounded-lg text-sm font-bold">Atlas</div>
+        <div class="bg-white border border-slate-200 text-slate-800 p-3 rounded-lg max-w-[80%] shadow-sm">
+          Olá! Sou o Atlas, assistente virtual da Atlas Seguros. Como posso te ajudar com a consulta de sinistros e documentos hoje?
+        </div>
+      </div>
+    </main>
+
+    <div id="typing-indicator" class="hidden max-w-4xl w-full mx-auto px-4 py-2 text-xs text-slate-500 italic flex items-center space-x-1">
+      <span class="animate-pulse">Atlas está processando a resposta...</span>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 p-4 sticky bottom-0">
+      <div class="max-w-4xl mx-auto space-y-2">
+        <div class="flex items-center space-x-2">
+          <label for="sinistro-id" class="text-xs font-semibold text-slate-500">Filtrar Sinistro (Opcional):</label>
+          <input type="text" id="sinistro-id" placeholder="Ex: SIN123"
+            class="text-xs bg-slate-100 border border-slate-200 rounded px-2 py-0.5 focus:outline-none focus:border-blue-400 font-mono w-32" />
+        </div>
+        <form id="chat-form" class="flex space-x-2">
+          <input type="text" id="query-input" placeholder="Digite sua pergunta aqui..." required autocomplete="off"
+            class="flex-1 bg-slate-50 border border-slate-300 text-slate-900 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all" />
+          <button type="submit" id="send-btn"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg px-6 py-3 text-sm transition-colors shadow-sm flex items-center">
+            Enviar
+          </button>
+        </form>
+      </div>
+    </footer>
+    <script>src="./app.js"</script>
+  </body>
+</html>
