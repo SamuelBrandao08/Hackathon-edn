@@ -14,8 +14,6 @@ O **Atlas IDP** é uma solução serverless de Processamento Inteligente de Docu
 
 ## 📐 Arquitetura
 
-![Diagrama de Arquitetura](docs/Diagrama_Arquitetura_Atlas.png)
-
 O pipeline é composto por dois fluxos principais:
 
 ### 1. Pipeline IDP (processamento de documentos)
